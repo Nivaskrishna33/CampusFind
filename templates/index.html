@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind | Campus Lost & Found</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="/" class="logo">Campus<span>Find.</span></a>
+
+        <nav class="nav-links">
+            <a href="/">Home</a>
+            <a href="#browse">Browse Items</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="{{ url_for('report') }}" class="nav-report-btn">
+            + Report Item
+        </a>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="tagline">YOUR CAMPUS. A LITTLE LESS LOST.</p>
+
+                <h1>
+                    Lost something?<br>
+                    <span>Let's find it.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A smarter way to reunite students with their
+                    belongings. Report missing items, share found
+                    belongings and help your campus community.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#report" class="btn-primary">
+                        I Lost Something →
+                    </a>
+
+                    <a href="#report" class="btn-secondary">
+                        I Found Something
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="online-dot"></span>
+                    Connecting campuses, one item at a time.
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-icon">🎒</div>
+                    <div>
+                        <h3>Lost Backpack</h3>
+                        <p>Library · Today</p>
+                    </div>
+                    <span class="status">FOUND</span>
+                </div>
+
+                <div class="visual-card second-card">
+                    <div class="visual-icon">🔑</div>
+                    <div>
+                        <h3>Set of Keys</h3>
+                        <p>Classroom · Yesterday</p>
+                    </div>
+                    <span class="status">LOST</span>
+                </div>
+
+                <div class="circle-decoration"></div>
+            </div>
+
+        </section>
+
+        <!-- Browse Section -->
+        
+        <section class="browse-section" id="browse">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CAMPUS COMMUNITY</span>
+                    <h2>Explore Lost & Found</h2>
+                    <p>Find items reported by colleges across different cities.</p>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search keys, bags, ID cards..."
+                    oninput="filterItems()"
+                >
+
+                <select id="collegeFilter" onchange="filterItems()">
+                    <option value="">All Colleges</option>
+                    {% for college in colleges %}
+                        <option value="{{ college|lower }}">{{ college }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="cityFilter" onchange="filterItems()">
+                    <option value="">All Cities</option>
+                    {% for city in cities %}
+                        <option value="{{ city|lower }}">{{ city }}</option>
+                    {% endfor %}
+                </select>
+
+                <select id="statusFilter" onchange="filterItems()">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="returned">Returned</option>
+                </select>
+
+                <button type="button" onclick="resetFilters()">Reset</button>
+            </div>
+
+            <div class="items-container">
+                {% for item in items %}
+                <article class="item-card"
+                    data-college="{{ item.college_name|lower }}"
+                    data-city="{{ item.city|lower }}"
+                    data-status="{{ item.status|lower }}">
+
+                    <div class="item-card-top">
+                        <span class="item-type {{ item.item_type|lower }}">
+                            {{ item.item_type }}
+                        </span>
+                        <span class="item-category">{{ item.category }}</span>
+
+                        <span class="item-status {{ item.status|lower }}">
+                            {{ item.status }}
+                        </span>
+
+                    </div>
+
+                    {% if item.image %}
+                        <img
+                            src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                            alt="{{ item.title }}"
+                            class="item-photo"
+                        >
+                    {% endif %}
+
+                    <h3>{{ item.title }}</h3>
+                    <p class="item-description">{{ item.description }}</p>
+
+                    <div class="item-details">
+                        <p><strong>College:</strong> {{ item.college_name }}</p>
+                        <p><strong>City:</strong> {{ item.city }}</p>
+                        <p><strong>Location:</strong> {{ item.location }}</p>
+
+                        <a href="{{ url_for('item_details', item_id=item.id) }}">
+                            View Details →
+                        </a>
+                    </div>
+                </article>
+
+                {% else %}
+                <div class="empty-state">
+                    <h3>No reports yet</h3>
+                    <p>Be the first to report a lost or found item!</p>
+                    <a href="/report" class="primary-button">Report an Item</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+
+        <!-- Report Section -->
+        <section class="report-section" id="report">
+            <p class="tagline">BE PART OF THE SOLUTION</p>
+            <h2>Have you lost or found something?</h2>
+            <p>Help another student get their belongings back.</p>
+            <a href="#browse" class="btn-primary">Get Started →</a>
+        </section>
+
+    </main>
+
+    <footer id="about">
+        <a href="/" class="logo">Campus<span>Find.</span></a>
+        <p>Making every campus a little less lost.</p>
+        <p class="copyright">© 2026 CampusFind. Built for campus communities.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+<div style="
+    background: #e5f7f3;
+    color: #087f70;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+">
+    Database Status: {{ db_status }}
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

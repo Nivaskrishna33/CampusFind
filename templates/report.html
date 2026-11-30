@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item | CampusFind</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header style="padding:25px 5%; background:#fff;">
+        <h2 style="color:#10243a;">Campus<span style="color:#16b9a3;">Find.</span></h2>
+        <a href="/" style="color:#10243a;">← Back to Home</a>
+    </header>
+
+    <main style="max-width:650px; margin:50px auto; padding:30px;">
+        <h1>Report an Item</h1>
+        <p>Help your campus community reunite with lost belongings.</p>
+
+        {% if message %}
+            <p style="color:#087f70;">{{ message }}</p>
+        {% endif %}
+
+        <form method="POST" action="/report" enctype="multipart/form-data">
+
+            <label>Item Title</label>
+            <input name="title" type="text" placeholder="e.g. Black Samsung Phone" required>
+
+            <br><br>
+
+            <label>College Name</label>
+            <input type="text" name="college_name" placeholder="Enter your college name" required>
+
+            <br><br>
+
+            <label>City</label>
+            <input type="text" name="city" placeholder="Enter your city" required >
+
+             <br><br>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe the item..." required></textarea>
+
+            <br><br>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select category</option>
+                <option>Electronics</option>
+                <option>Accessories</option>
+                <option>Documents</option>
+                <option>Bags</option>
+                <option>Others</option>
+            </select>
+
+            <br><br>
+
+            <label>Report Type</label>
+            <select name="item_type" required>
+                <option value="Lost">I Lost This Item</option>
+                <option value="Found">I Found This Item</option>
+            </select>
+
+            <br><br>
+
+            <label>Location</label>
+            <input name="location" type="text" placeholder="Where was it lost or found?" required>
+
+            <br><br>
+
+            <label>Contact Details</label>
+            <input name="contact" type="text" placeholder="Email or phone number" required>
+
+            <br><br>
+
+            <label>Item Photograph</label>
+            <input
+                type="file"
+                name="image"
+                accept="image/png, image/jpeg, image/webp"
+            >
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    {% if item.image %}
+        <img
+            src="{{ url_for('static', filename='uploads/' + item.image) }}"
+            alt="{{ item.title }}"
+            class="item-photo"
+        >
+    {% endif %}
+    
+    <title>{{ item.title }} | CampusFind</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header style="padding:25px 5%; background:white;">
+    <h2 style="color:#10243a;">Campus<span style="color:#16b9a3;">Find.</span></h2>
+    <a href="/">← Back to listings</a>
+</header>
+
+<main class="browse-section">
+    <article class="item-card" style="max-width:700px; margin:auto;">
+
+        <span class="item-type {{ item.item_type|lower }}">
+            {{ item.item_type }} ITEM
+        </span>
+
+        <h1>{{ item.title }}</h1>
+
+        <p class="item-description">{{ item.description }}</p>
+
+        <div class="item-details">
+            <p><strong>Category:</strong> {{ item.category }}</p>
+            <p><strong>College:</strong> {{ item.college_name }}</p>
+            <p><strong>City:</strong> {{ item.city }}</p>
+            <p><strong>Location:</strong> {{ item.location }}</p>
+            <p><strong>Reported on:</strong> {{ item.created_at }}</p>
+        </div>
+
+        <h3>Contact the Reporter</h3>
+        <p>{{ item.contact }}</p>
+
+        <hr>
+
+        <h3>Manage This Report</h3>
+
+        {% if item.status == 'Active' %}
+
+            <p>This item is still marked as Active.</p>
+
+            <form method="POST"
+                action="{{ url_for('mark_returned', item_id=item.id) }}">
+
+                <label>Admin PIN</label>
+                <input type="password" name="admin_pin" required
+                    placeholder="Enter admin PIN">
+
+                <button type="submit">Mark as Returned</button>
+            </form>
+
+        {% else %}
+
+            <p style="color:#087f70; font-weight:bold;">
+                This item has been marked as Returned!
+            </p>
+
+        {% endif %}
+
+        <form method="POST"
+            action="{{ url_for('delete_item', item_id=item.id) }}"
+            onsubmit="return confirm('Are you sure you want to permanently delete this report?');">
+
+            <label>Admin PIN to delete report</label>
+            <input type="password" name="admin_pin" required
+                placeholder="Enter admin PIN">
+
+            <button type="submit"
+                    style="background:#c0392b; color:white;">
+                Delete Report
+            </button>
+        </form>
+
+        <p style="color:#64748b; font-size:13px;">
+            Contact details are visible to visitors. Only contact the
+            reporter regarding this item.
+        </p>
+
+        <a href="/" class="primary-button">Back to Home</a>
+
+    </article>
+</main>
+
+</body>
+</html>
