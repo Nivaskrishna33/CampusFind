@@ -73,7 +73,17 @@ CampusFind provides a centralised platform where students can report lost or fou
 
 
 
+###### **Demo Access:**
 
+
+
+Admin PIN: 123456
+
+This is a temporary demonstration PIN provided for hackathon evaluation only.
+
+###### 
+
+###### 
 
 ###### **Hackathon:**
 
